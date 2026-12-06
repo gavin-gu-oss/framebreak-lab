@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.mp4
+*.jpg
+*.png
+*.pth
+*.npz
+planb_work/
+weights/
+.pytest_cache/

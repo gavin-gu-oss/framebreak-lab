@@ -1,0 +1,28 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.3.5",
+    "opencv-python-headless": null,
+    "Pillow": "13.0.0",
+    "imageio-ffmpeg": null,
+    "torch": null,
+    "transformers": null
+  },
+  "active_cv2": "5.1.0",
+  "active_numpy": "2.3.5",
+  "ffmpeg": "ffmpeg version 7.1 Copyright (c) 2000-2024 the FFmpeg developers",
+  "ffprobe": false,
+  "encoders": {
+    "libx264": true,
+    "prores_ks": true
+  },
+  "gpu": {
+    "cuda_available": false,
+    "status": "torch_missing"
+  },
+  "commercial_model": {
+    "id": "ZhengPeng7/BiRefNet",
+    "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4"
+  }
+}

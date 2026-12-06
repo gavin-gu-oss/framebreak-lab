@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameBreak Lab 审片</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#15181e;color:#e9edf5}
+body{margin:0 auto;max-width:1500px;padding:22px}h1{font-size:1.3rem;margin:0 0 14px}
+nav,.edits{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:12px 0}
+button,input,select{font:inherit}button,select,input[type=number]{background:#252b35;color:inherit;border:1px solid #46526a;border-radius:5px;padding:6px 9px}
+button:hover{border-color:#adc9ff}input[type=range]{flex:1;min-width:120px}input[type=number]{width:70px}
+#panels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+figure{margin:0;background:#20252e;min-width:0;border-radius:6px;overflow:hidden}
+figcaption{padding:8px}.scroll{max-height:65vh;overflow:auto;background:#0d0f12}
+img{display:block;max-width:100%;margin:auto;object-fit:contain}
+.native img{max-width:none;object-fit:unset;margin:0}.paint{cursor:crosshair;touch-action:none}
+small,#message{color:#b8c8df}#message{min-height:1.4em}
+@media(max-width:850px){#panels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<body>
+<h1>FrameBreak Lab 审片</h1>
+<nav aria-label="时间线">
+<button id="prev" title="左箭头">上一帧</button><button id="play" title="空格">播放</button>
+<button id="next" title="右箭头">下一帧</button><button id="flag" title="J">下一问题帧</button>
+<input id="slider" type="range" min="0" value="0" aria-label="帧位">
+<label>帧 <input id="number" type="number" min="0" value="0"></label>
+<label><input id="native" type="checkbox">100%</label>
+</nav>
+<div class="edits">
+<label>蒙版 <select id="action"><option value="">查看</option><option value="add">加笔</option><option value="subtract">减笔</option></select></label>
+<label>笔半径 <input id="radius" type="number" min=".001" max=".15" step=".001" value=".008"></label>
+<label>双向传播 <input id="reach" type="number" min="0" max="96" value="0"></label>
+<button id="lock">锁定当前帧</button><button id="undo" title="U">撤销</button>
+<small id="delivery"></small>
+</div>
+<p id="message" role="status"></p>
+<section id="panels" aria-label="同步画面">
+<figure><figcaption>原片</figcaption><div class="scroll"><img id="source" alt="原片"></div></figure>
+<figure><figcaption>精修蒙版</figcaption><div class="scroll"><img id="mask" class="paint" alt="蒙版，可绘制笔画" draggable="false"></div></figure>
+<figure><figcaption><label>对照 <select id="comparison"><option value="before">修笔前</option><option value="encoded">上次解码成片</option></select></label></figcaption><div class="scroll"><img id="comparisonImage" alt="对照画面"></div></figure>
+<figure><figcaption>当前合成预览</figcaption><div class="scroll"><img id="preview" alt="当前合成预览"></div></figure>
+</section>
+<script>
+const $ = id => document.getElementById(id);
+let state, index = 0, running = null, request = null, pending = false, stroke = null;
+const token = "__EDIT_TOKEN__";
+const panels = ["source", "mask", "comparisonImage", "preview"];
+function report(text) { $("message").textContent = text; }
+async function load() {
+    const response = await fetch("/status");
+    state = await response.json();
+    if (!response.ok) throw Error(state.error);
+    $("comparison").options[1].disabled = !state.has_render;
+    $("slider").max = $("number").max = state.frames - 1;
+    const labels = {no_render:"待渲染", pending:"待签收", stale:"需重新渲染", approved:"已签收", needs_revision:"待返修"};
+    $("delivery").textContent = labels[state.delivery] || state.delivery;
+}
+async function show(i, playback = false) {
+    index = Math.max(0, Math.min(state.frames - 1, i || 0));
+    $("slider").value = $("number").value = index;
+    if (playback && pending) return;
+    if (request) request.abort();
+    const controller = request = new AbortController();
+    const wanted = index;
+    const native = $("native").checked;
+    pending = true;
+    $("panels").classList.toggle("native", native);
+    try {
+        const images = await Promise.all(panels.map(async name => {
+            const kind = name === "comparisonImage" ? $("comparison").value : name;
+            const response = await fetch(`/frame?index=${wanted}&view=${kind}&native=${Number(native)}`,
+                {signal: controller.signal});
+            if (!response.ok) throw Error((await response.json()).error);
+            return await response.blob();
+        }));
+        if (request !== controller) return;
+        images.forEach((blob, j) => {
+            const image = $(panels[j]);
+            const previous = image.src;
+            image.src = URL.createObjectURL(blob);
+            if (previous.startsWith("blob:")) URL.revokeObjectURL(previous);
+        });
+        const stops = state.corrections.filter(item => item.anchor === wanted || item.frame === wanted);
+        report(stops.length ? `传播终止帧 ${stops.map(x => x.frame).join("、")}` :
+            (state.flags.includes(wanted) ? `第 ${wanted} 帧待检查` : ""));
+    } catch(error) { if (error.name !== "AbortError") report(error.message); }
+    finally { if (request === controller) pending = false; }
+}
+function toggle() {
+    if (running) {
+        clearInterval(running); running = null; $("play").textContent = "播放"; show(index); return;
+    }
+    const begin = performance.now(), start = index;
+    $("play").textContent = "暂停";
+    running = setInterval(() => show((start + Math.floor((performance.now()-begin)*state.fps/1000)) % state.frames, true), 1000/state.fps);
+}
+async function edit(action) {
+    if (running) toggle();
+    try {
+        const response = await fetch("/edit", {method:"POST", headers:{"Content-Type":"application/json","X-FrameBreak-Token":token},
+            body: JSON.stringify(action)});
+        const result = await response.json();
+        if (!response.ok) throw Error(result.error);
+        await load(); await show(index);
+    } catch(error) { report(error.message); }
+}
+const moveFlag = () => { if (state.flags.length) show(state.flags.find(i => i > index) ?? state.flags[0]); else report("暂无问题帧"); };
+$("prev").onclick = () => show(index-1);
+$("next").onclick = () => show(index+1);
+$("flag").onclick = moveFlag;
+$("play").onclick = toggle;
+$("slider").oninput = () => show(Number($("slider").value));
+$("number").onchange = () => show(Number($("number").value));
+$("native").onchange = $("comparison").onchange = () => show(index);
+$("lock").onclick = () => edit({op:"lock",frame:index});
+$("undo").onclick = () => edit({op:"undo"});
+const canvas = $("mask");
+function point(e) {
+    const box = canvas.getBoundingClientRect();
+    return [(e.clientX-box.left)/box.width, (e.clientY-box.top)/box.height].map(x=>Math.max(0,Math.min(1,x)));
+}
+canvas.onpointerdown = e => {
+    if (!$("action").value || running || pending) return;
+    canvas.setPointerCapture(e.pointerId); stroke = [point(e)];
+};
+canvas.onpointermove = e => { if (stroke && stroke.length < 1000) stroke.push(point(e)); };
+canvas.onpointercancel = () => { stroke = null; };
+canvas.onpointerup = () => {
+    if (!stroke) return;
+    const points = stroke; stroke = null;
+    edit({op:$("action").value,frame:index,points,radius:Number($("radius").value),reach:Number($("reach").value)});
+};
+document.addEventListener("keydown", e => {
+    if (["INPUT","SELECT","BUTTON"].includes(e.target.tagName)) return;
+    const keys = {ArrowLeft:()=>show(index-1),ArrowRight:()=>show(index+1)," ":toggle,
+        j:moveFlag,u:() => edit({op:"undo"})};
+    if (keys[e.key]) { e.preventDefault(); keys[e.key](); }
+});
+load().then(()=>show(0)).catch(e=>report(e.message));
+</script>
+</body></html>

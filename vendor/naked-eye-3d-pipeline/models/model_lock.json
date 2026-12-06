@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0",
+  "description": "Unified model version lock for Plan B v4.7.5+. Verified Hugging Face commit SHAs and Real-ESRGAN SHA256 can be populated automatically on first Colab L4 run (never fabricate SHAs offline).",
+  "matanyone2": {
+    "repository": "https://github.com/pq-yang/MatAnyone2.git",
+    "source_commit": "0079197",
+    "hf_repository": "PeiqingYang/MatAnyone2",
+    "weights_revision": "main"
+  },
+  "matanyone1": {
+    "repository": "https://github.com/pq-yang/MatAnyone.git",
+    "source_commit": "e5ddc53",
+    "hf_repository": "PeiqingYang/MatAnyone",
+    "weights_revision": "main"
+  },
+  "birefnet": {
+    "repository": "ZhengPeng7/BiRefNet",
+    "revision": "main",
+    "precision": "fp16"
+  },
+  "sam2": {
+    "repository": "facebook/sam2.1-hiera-small",
+    "revision": "main"
+  },
+  "video_depth_anything": {
+    "repository": "https://github.com/DepthAnything/Video-Depth-Anything.git",
+    "source_ref": "v1.3.1",
+    "hf_repository": "depth-anything/Video-Depth-Anything-Small",
+    "weights_revision": "main"
+  },
+  "raft_small": {
+    "weights_enum": "Raft_Small_Weights.DEFAULT",
+    "torchvision_min_version": "0.15.0"
+  },
+  "realesrgan": {
+    "url": "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.1/RealESRGAN_x2plus.pth",
+    "sha256": null
+  }
+}

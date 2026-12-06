@@ -1,0 +1,15 @@
+name: cpu-regression
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install "numpy>=1.24,<2.3" "opencv-python-headless>=4.8,<5" "Pillow>=10,<12"
+      - run: python -m unittest -v tests/test_plan_b_v41.py tests/test_plan_b_v44.py

@@ -1,0 +1,33 @@
+test_first_frame_touch_is_visible_without_half_opacity (test_contact_timing.ContactGuardTests.test_first_frame_touch_is_visible_without_half_opacity) ... ok
+test_frame_range_holds_through_contact_but_leaves_unselected_contact_behind (test_contact_timing.ContactGuardTests.test_frame_range_holds_through_contact_but_leaves_unselected_contact_behind) ... ok
+test_no_contact_keeps_the_requested_timing (test_contact_timing.ContactGuardTests.test_no_contact_keeps_the_requested_timing) ... ok
+test_timed_pop_is_opaque_from_initial_contact_despite_late_trigger (test_contact_timing.ContactGuardTests.test_timed_pop_is_opaque_from_initial_contact_despite_late_trigger) ... ok
+test_actual_render_shows_opaque_subject_on_the_frame_at_first_contact (test_contact_timing.ContactGuardVideoTests.test_actual_render_shows_opaque_subject_on_the_frame_at_first_contact) ... ok
+test_exact_canvas_contract (test_core.ProjectContractTests.test_exact_canvas_contract) ... ok
+test_job_id_rejects_path_traversal (test_core.ProjectContractTests.test_job_id_rejects_path_traversal) ... ok
+test_legacy_2k_is_rejected_without_modifying_task (test_core.ProjectContractTests.test_legacy_2k_is_rejected_without_modifying_task) ... ok
+test_proxy_keeps_aspect_and_is_even (test_core.ProjectContractTests.test_proxy_keeps_aspect_and_is_even) ... ok
+test_four_delivery_canvases_use_normalized_coordinates (test_logo_review.LogoChecks.test_four_delivery_canvases_use_normalized_coordinates) ... ok
+test_hidden_logo_is_not_compared_and_wrong_visible_mark_is_flagged (test_logo_review.LogoChecks.test_hidden_logo_is_not_compared_and_wrong_visible_mark_is_flagged) ... ok
+test_wrong_canvas_cannot_reuse_logo_fix_manifest (test_logo_review.LogoChecks.test_wrong_canvas_cannot_reuse_logo_fix_manifest) ... ok
+test_exact_frame_repair_and_human_signoff_for_both_4k_orientations (test_logo_review.LogoRenderTests.test_exact_frame_repair_and_human_signoff_for_both_4k_orientations) ... ok
+test_commercial_provenance_rejects_research_models_and_missing_rights (test_product_workflow.ProductTests.test_commercial_provenance_rejects_research_models_and_missing_rights) ... ok
+test_glass_over_new_frame_does_not_carry_source_background (test_product_workflow.ProductTests.test_glass_over_new_frame_does_not_carry_source_background) ... ok
+test_subject_selection_keeps_correct_item_and_hole (test_product_workflow.ProductTests.test_subject_selection_keeps_correct_item_and_hole) ... ok
+test_touch_uses_mask_overlap (test_product_workflow.ProductTests.test_touch_uses_mask_overlap) ... ok
+test_watch_template_and_explicit_pop_interval (test_product_workflow.ProductTests.test_watch_template_and_explicit_pop_interval) ... ok
+test_birefnet_backend_with_deterministic_predictions_tracks_selected_subject (test_product_workflow.ProductVideoTests.test_birefnet_backend_with_deterministic_predictions_tracks_selected_subject) ... ok
+test_commercial_input_glass_protection_and_decoded_quality (test_product_workflow.ProductVideoTests.test_commercial_input_glass_protection_and_decoded_quality) ... ok
+test_commit_invalidates_superseded_render (test_public_workflow.WorkflowTests.test_commit_invalidates_superseded_render) ... ok
+test_interrupted_update_recovers_last_outputs (test_public_workflow.WorkflowTests.test_interrupted_update_recovers_last_outputs) ... ok
+test_region_blend_matches_entire_canvas (test_public_workflow.WorkflowTests.test_region_blend_matches_entire_canvas) ... ok
+test_opaque_subject_and_open_window_are_unchanged_and_shadow_hits_frame (test_studio.StudioFrameTests.test_opaque_subject_and_open_window_are_unchanged_and_shadow_hits_frame) ... ok
+test_four_formats_master_and_audio (test_version_1.DeliveryTests.test_four_formats_master_and_audio) ... ok
+test_linear_handoff_sub_8bit_equivalence (test_version_1.ReviewTests.test_linear_handoff_sub_8bit_equivalence) ... ok
+test_planar_logo_occlusion_and_restart (test_version_1.ReviewTests.test_planar_logo_occlusion_and_restart) ... ok
+test_preflight_review_and_revision (test_version_1.ReviewTests.test_preflight_review_and_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 8.581s
+
+OK

@@ -1,0 +1,312 @@
+{
+  "source_frames": 3,
+  "output": "finished.mp4",
+  "output_probe": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 12.0,
+    "fps_rational": "12",
+    "duration": 0.25,
+    "frames_reported": 3,
+    "probe": "opencv+ffmpeg",
+    "video_stream": {
+      "codec_name": "h264",
+      "pix_fmt": "yuv420p",
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_primaries": "bt709",
+      "color_transfer": "bt709",
+      "color_probe": "decoded_first_frame",
+      "fps_rational": "12"
+    },
+    "audio_tracks": [
+      {
+        "codec_name": "aac",
+        "sample_rate": 48000
+      }
+    ]
+  },
+  "source_probe": {
+    "width": 160,
+    "height": 90,
+    "fps": 12.0,
+    "fps_rational": "12",
+    "duration": 0.25,
+    "frames_reported": 3,
+    "probe": "opencv+ffmpeg",
+    "video_stream": {
+      "codec_name": "h264",
+      "pix_fmt": "yuv444p10le",
+      "color_range": "tv",
+      "color_space": "bt709",
+      "color_probe": "decoded_first_frame",
+      "fps_rational": "12"
+    },
+    "audio_tracks": [
+      {
+        "codec_name": "aac",
+        "sample_rate": 48000
+      }
+    ]
+  },
+  "timestamps": {
+    "status": "constant",
+    "changing_intervals": 0,
+    "stable_intervals": 2,
+    "min_ticks": null,
+    "max_ticks": null
+  },
+  "source_sha256": "8b5287512470c41b20925250a3fc35b332352463fa96550c34ba2f577e8e10a1",
+  "matte_source": "external-alpha",
+  "matte_provenance": {
+    "origin": "procedural native 10-bit gradient and 16-bit alpha",
+    "rights": "",
+    "proxy": [
+      160,
+      90
+    ]
+  },
+  "use": "research",
+  "pop_mode": "timed",
+  "first_touch_frame": 0,
+  "contact_guard": {
+    "enabled": true,
+    "contact_reference_px": 300,
+    "first_touch_frame": 0,
+    "adjusted_contact_frames": [
+      0,
+      1,
+      2
+    ],
+    "ghost_frames_before": 1,
+    "ghost_frames_after": 0
+  },
+  "shot_preflight": {
+    "analysis_size": [
+      960,
+      540
+    ],
+    "contact_reason": "first_frame_contact",
+    "first_touch_frame": 0,
+    "peak_frame": 2,
+    "peak_area_fraction": 0.0268519,
+    "contact_ranges": [
+      [
+        0,
+        2
+      ]
+    ],
+    "visible_contact_ranges": [
+      [
+        0,
+        2
+      ]
+    ],
+    "longest_hold_seconds": 0.25,
+    "contact_area_curve": [
+      0.0212963,
+      0.0240741,
+      0.0268519
+    ],
+    "visible_area_curve": [
+      0.0212963,
+      0.0240741,
+      0.0268519
+    ]
+  },
+  "region_masks": [],
+  "protected_boxes": 0,
+  "base_plate_sha256": null,
+  "resolution": {
+    "source": [
+      160,
+      90
+    ],
+    "matte": [
+      160,
+      90
+    ],
+    "delivery": [
+      1920,
+      1080
+    ],
+    "base_plate": null
+  },
+  "logo_review": {
+    "status": "not_configured",
+    "frames": [],
+    "compared_frames": 0,
+    "flagged_frames": [],
+    "not_visible_frames": [],
+    "fix_manifest": null
+  },
+  "logo_tracking": [],
+  "matte_edits": {
+    "edited_frames": [],
+    "stops": []
+  },
+  "quality_audit": {
+    "profile": "general",
+    "rules_version": "1.0",
+    "weights": {
+      "hard_edge": 0.2,
+      "fine_parts": 0.2,
+      "holes": 0.15,
+      "logo": 0.15,
+      "continuity": 0.3
+    },
+    "decoded_frames": 3,
+    "metrics": {
+      "hard_edge": {
+        "frames": 0,
+        "status": "not_measurable"
+      },
+      "fine_parts": {
+        "frames": 0,
+        "status": "missing_annotation"
+      },
+      "holes": {
+        "frames": 0,
+        "status": "missing_annotation"
+      },
+      "logo": {
+        "frames": 0,
+        "status": "missing_annotation"
+      },
+      "continuity": {
+        "frames": 2,
+        "mean_error": 0.0052,
+        "max_error": 0.0073,
+        "status": "measured_pass"
+      }
+    },
+    "coverage": {
+      "category_weight": 1.0,
+      "applicable_weight": 1.0,
+      "measured_weight": 0.3,
+      "baseline_ratio": 0.3,
+      "applicable_ratio": 0.3
+    },
+    "triage_score_10": 10.0,
+    "flag_count": 0,
+    "flagged": [],
+    "motion_boundary": {
+      "rules_version": "1.0-motion-v1",
+      "measured_frames": 2,
+      "unavailable_frames": 0,
+      "flagged_frames": [],
+      "measurements": [
+        {
+          "frame": 1,
+          "value": 0.1156,
+          "threshold": 0.26,
+          "flagged": false,
+          "confidence": 0.833
+        },
+        {
+          "frame": 2,
+          "value": 0.0769,
+          "threshold": 0.26,
+          "flagged": false,
+          "confidence": 0.857
+        }
+      ]
+    },
+    "status": "pending_visual_review"
+  },
+  "output_sha256": "8ea61aa84313c74c578ee4a89798db909887b3a5971e2a6e38e16420b8ff1d06",
+  "input_revision": "0a430000ed48af4880a78d795e2fca6ec1b5f05564793b5eee14ddacd8090201",
+  "external_dependencies": [],
+  "render_options": {
+    "crf": 18,
+    "logo_review": "flagged",
+    "master": true,
+    "handoff": true,
+    "assume_bt709": true,
+    "corrections": true,
+    "base_plate": null,
+    "logo_fixes": null
+  },
+  "render_revision": "d9db68b47f1c2ff716fb40037037f042abc11361789a016e8db3a01b1faf675b",
+  "pop_frame_ranges": [
+    [
+      0,
+      2
+    ]
+  ],
+  "peak_border_overlap_px": 53776,
+  "pop_frames": 3,
+  "pop_duration_sec": 0.25,
+  "mechanical_pass": true,
+  "visual_review": "pending",
+  "native_pixel_capture": false,
+  "precision": {
+    "source_bits": 10,
+    "matte_bits": 16,
+    "processing_bits": 16,
+    "blend": "bt709-linear",
+    "input_color": {
+      "matrix": "bt709",
+      "range": "tv",
+      "transfer": "bt709",
+      "primaries": "bt709",
+      "source_pix_fmt": "yuv444p10le",
+      "source_bits": 10,
+      "assumed": [
+        "primaries",
+        "transfer"
+      ]
+    },
+    "playback_color_assumption": "BT.709"
+  },
+  "performance": {
+    "preparation_seconds": 0.0352,
+    "decode_seconds": 0.007,
+    "composition_and_qc_seconds": 0.9335,
+    "encoder_write_seconds": 0.0113,
+    "render_wall_seconds": 1.0372,
+    "output_validation_seconds": 0.1057,
+    "corrected_matte_cache_hits": 0,
+    "peak_gpu_memory_bytes": null
+  },
+  "warning": "最终细节应按源片、蒙版和交付画布的实际尺寸复核",
+  "master": {
+    "path": "master.mov",
+    "probe": {
+      "width": 1920,
+      "height": 1080,
+      "fps": 12.0,
+      "fps_rational": "12",
+      "duration": 0.25,
+      "frames_reported": 3,
+      "probe": "opencv+ffmpeg",
+      "video_stream": {
+        "codec_name": "prores",
+        "pix_fmt": "yuv422p10le",
+        "color_space": "bt709",
+        "color_range": "tv",
+        "color_primaries": "bt709",
+        "color_transfer": "bt709",
+        "color_probe": "decoded_first_frame",
+        "fps_rational": "12"
+      },
+      "audio_tracks": [
+        {
+          "codec_name": "pcm_s24le",
+          "sample_rate": 48000
+        }
+      ]
+    },
+    "sha256": "b7f070dae294ff9f74cf14434db372ca371382e578d838d57c15fb1bedb4bfd5"
+  },
+  "handoff": {
+    "path": "handoff/timeline.json",
+    "sha256": "e382cb1ac8200a6af124878525a2644c6b3a87c15771aa902df1d9bb5f2a230f",
+    "layers": [
+      "frame",
+      "foreground",
+      "base",
+      "matte"
+    ]
+  }
+}

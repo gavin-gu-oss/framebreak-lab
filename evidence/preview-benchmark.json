@@ -1,0 +1,39 @@
+{
+  "source": "CG 6s, 72 frames; 1080x1920 playback; 620px preview; no master",
+  "runs": [
+    {
+      "run": 1,
+      "cold_first_frame_s": 0.21427991602104157,
+      "hot_frame_s": 0.05847195803653449,
+      "three_frame_preview_s": 0.2259052909212187,
+      "write_actions_s": 0.006398792029358447,
+      "full_render_s": 2.8026680409675464,
+      "sha256": "bab13ab1bb6e18af6dec22b55b12da54fae9e17d10a720650ea4e80e8ca7a70c"
+    },
+    {
+      "run": 2,
+      "cold_first_frame_s": 0.1917384578846395,
+      "hot_frame_s": 0.04477079201024026,
+      "three_frame_preview_s": 0.21059891604818404,
+      "write_actions_s": 0.004416749929077923,
+      "full_render_s": 2.698445750051178,
+      "sha256": "bab13ab1bb6e18af6dec22b55b12da54fae9e17d10a720650ea4e80e8ca7a70c"
+    },
+    {
+      "run": 3,
+      "cold_first_frame_s": 0.1986277080141008,
+      "hot_frame_s": 0.04936016700230539,
+      "three_frame_preview_s": 0.22481674992013723,
+      "write_actions_s": 0.0051739170448854566,
+      "full_render_s": 2.999748041969724,
+      "sha256": "bab13ab1bb6e18af6dec22b55b12da54fae9e17d10a720650ea4e80e8ca7a70c"
+    }
+  ],
+  "median": {
+    "cold_first_frame_s": 0.1986,
+    "hot_frame_s": 0.0494,
+    "three_frame_preview_s": 0.2248,
+    "write_actions_s": 0.0052,
+    "full_render_s": 2.8027
+  }
+}

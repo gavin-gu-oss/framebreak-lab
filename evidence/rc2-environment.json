@@ -1,0 +1,28 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16",
+  "packages": {
+    "numpy": "2.2.6",
+    "opencv-python-headless": "4.14.0.94",
+    "Pillow": "11.3.0",
+    "imageio-ffmpeg": "0.8.2",
+    "torch": null,
+    "transformers": null
+  },
+  "active_cv2": "4.14.0",
+  "active_numpy": "2.2.6",
+  "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "ffprobe": true,
+  "encoders": {
+    "libx264": true,
+    "prores_ks": true
+  },
+  "gpu": {
+    "cuda_available": false,
+    "status": "torch_missing"
+  },
+  "commercial_model": {
+    "id": "ZhengPeng7/BiRefNet",
+    "revision": "e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4"
+  }
+}

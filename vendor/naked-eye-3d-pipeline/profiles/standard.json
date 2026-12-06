@@ -1,0 +1,40 @@
+{
+  "profile": "standard",
+  "description": "10s standard batch production profile (L4 minimum, max 3 auto-repair rounds; 12D visual grade guides repair priority and never blocks MP4 delivery)",
+  "max_repair_rounds": 3,
+  "birefnet_verify": true,
+  "optical_flow": true,
+  "enable_sam2": false,
+  "auto_skip_depth_on_simple_triggers": true,
+  "target_lufs": -16.0,
+  "visual_score_blocks_delivery": false,
+  "grade_thresholds": {
+    "S": 9.5,
+    "A": 9.0,
+    "B": 8.5,
+    "C": 7.5
+  },
+  "target_average_score": 9.0,
+  "target_frame_score": 8.5,
+  "dimension_weights": {
+    "subject_completeness": 0.15,
+    "background_false_positive": 0.10,
+    "subject_miss": 0.10,
+    "edge_precision": 0.10,
+    "fur_detail": 0.10,
+    "temporal_consistency": 0.15,
+    "popout_accuracy": 0.10,
+    "spatial_occlusion": 0.05,
+    "source_fidelity": 0.05,
+    "lighting_shadow": 0.03,
+    "sharpness": 0.04,
+    "composite_naturalness": 0.03
+  },
+  "veto_thresholds": {
+    "min_birefnet_recall": 0.72,
+    "max_birefnet_fp_ratio": 0.35,
+    "min_alpha_iou": 0.80,
+    "max_flow_warp_mae": 0.18,
+    "max_border_semi_alpha_ratio": 0.50
+  }
+}
